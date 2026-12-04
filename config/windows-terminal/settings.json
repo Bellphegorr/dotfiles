@@ -17,6 +17,11 @@
     "copyOnSelect": false,
     "defaultProfile": "Ubuntu",
     "disableAnimations": false,
+    "disabledProfileSources":
+    [
+        "Microsoft.WSL",
+        "Windows.Terminal.Wsl"
+    ],
     "keybindings":
     [
         {
@@ -81,6 +86,22 @@
                 "icon": "C:\\Program Files\\Git\\mingw64\\share\\git\\git-for-windows.ico",
                 "name": "Git Bash",
                 "startingDirectory": "%USERPROFILE%"
+            },
+            {
+                "colorScheme": "Ubuntu",
+                "commandline": "C:\\WINDOWS\\system32\\wsl.exe -d Ubuntu --cd ~",
+                "cursorShape": "filledBox",
+                "font":
+                {
+                    "face": "Ubuntu Mono",
+                    "size": 13
+                },
+                "guid": "{13b84294-28e6-4e75-a944-bc5ab9bb913f}",
+                "hidden": false,
+                "icon": "ms-appx:///ProfileIcons/{9acb9455-ca41-5af7-950f-6bca1bc9722f}.png",
+                "name": "Ubuntu",
+                "pathTranslationStyle": "wsl",
+                "suppressApplicationTitle": true
             }
         ]
     },
@@ -131,6 +152,29 @@
             "selectionBackground": "#ECEFF4",
             "white": "#E5E9F0",
             "yellow": "#EBCB8B"
+        },
+        {
+            "background": "#300A24",
+            "black": "#171421",
+            "blue": "#0037DA",
+            "brightBlack": "#767676",
+            "brightBlue": "#08458F",
+            "brightCyan": "#2C9FB3",
+            "brightGreen": "#26A269",
+            "brightPurple": "#A347BA",
+            "brightRed": "#C01C28",
+            "brightWhite": "#F2F2F2",
+            "brightYellow": "#A2734C",
+            "cursorColor": "#FFFFFF",
+            "cyan": "#3A96DD",
+            "foreground": "#FFFFFF",
+            "green": "#26A269",
+            "name": "Ubuntu",
+            "purple": "#881798",
+            "red": "#C21A23",
+            "selectionBackground": "#FFFFFF",
+            "white": "#CCCCCC",
+            "yellow": "#A2734C"
         }
     ],
     "showTabsInTitlebar": true,
