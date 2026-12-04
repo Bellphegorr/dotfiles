@@ -12,10 +12,10 @@
             "id": "User.sendInput.8F63D3A9"
         }
     ],
-    "alwaysShowTabs": false,
+    "alwaysShowTabs": true,
     "copyFormatting": "none",
     "copyOnSelect": false,
-    "defaultProfile": "{85c0de23-8ae0-5309-8ca0-4c0927b8df47}",
+    "defaultProfile": "Ubuntu",
     "disableAnimations": false,
     "keybindings":
     [
@@ -75,40 +75,12 @@
                 "source": "Windows.Terminal.Azure"
             },
             {
-                "guid": "{85c0de23-8ae0-5309-8ca0-4c0927b8df47}",
-                "hidden": false,
-                "name": "Ubuntu",
-                "source": "Microsoft.WSL"
-            },
-            {
+                "commandline": "\"C:\\Program Files\\Git\\bin\\bash.exe\" -li",
                 "guid": "{2ece5bfe-50ed-5f3a-ab87-5cd4baafed2b}",
                 "hidden": false,
+                "icon": "C:\\Program Files\\Git\\mingw64\\share\\git\\git-for-windows.ico",
                 "name": "Git Bash",
-                "source": "Git"
-            },
-            {
-                "guid": "{f4ee7914-2dd7-5761-94dc-0aee51557bc3}",
-                "hidden": true,
-                "name": "Developer Command Prompt for VS 2022",
-                "source": "Windows.Terminal.VisualStudio"
-            },
-            {
-                "guid": "{bced33b4-68e6-5533-bb93-31af412528c0}",
-                "hidden": true,
-                "name": "Developer PowerShell for VS 2022",
-                "source": "Windows.Terminal.VisualStudio"
-            },
-            {
-                "guid": "{574e775e-4f2a-5b96-ac1e-a2962a402336}",
-                "hidden": false,
-                "name": "PowerShell",
-                "source": "Windows.Terminal.PowershellCore"
-            },
-            {
-                "guid": "{16208362-94fc-5b1f-a491-5b2624d5ab56}",
-                "hidden": true,
-                "name": "Visual Studio Debug Console",
-                "source": "VSDebugConsole"
+                "startingDirectory": "%USERPROFILE%"
             }
         ]
     },
@@ -161,7 +133,7 @@
             "yellow": "#EBCB8B"
         }
     ],
-    "showTabsInTitlebar": false,
+    "showTabsInTitlebar": true,
     "showTerminalTitleInTitlebar": false,
     "themes": [],
     "useAcrylicInTabRow": false
