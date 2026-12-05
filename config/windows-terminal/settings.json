@@ -88,14 +88,7 @@
                 "startingDirectory": "%USERPROFILE%"
             },
             {
-                "colorScheme": "Ubuntu",
-                "commandline": "C:\\WINDOWS\\system32\\wsl.exe -d Ubuntu --cd ~",
-                "cursorShape": "filledBox",
-                "font":
-                {
-                    "face": "Ubuntu Mono",
-                    "size": 13
-                },
+                "commandline": "%SystemRoot%\\System32\\wsl.exe -d Ubuntu --cd ~",
                 "guid": "{13b84294-28e6-4e75-a944-bc5ab9bb913f}",
                 "hidden": false,
                 "icon": "ms-appx:///ProfileIcons/{9acb9455-ca41-5af7-950f-6bca1bc9722f}.png",
@@ -129,52 +122,6 @@
             "selectionBackground": "#333333",
             "white": "#BEBEBE",
             "yellow": "#B91C1C"
-        },
-        {
-            "background": "#2E3440",
-            "black": "#3B4252",
-            "blue": "#81A1C1",
-            "brightBlack": "#4C566A",
-            "brightBlue": "#81A1C1",
-            "brightCyan": "#8FBCBB",
-            "brightGreen": "#A3BE8C",
-            "brightPurple": "#B48EAD",
-            "brightRed": "#BF616A",
-            "brightWhite": "#ECEFF4",
-            "brightYellow": "#EBCB8B",
-            "cursorColor": "#ECEFF4",
-            "cyan": "#88C0D0",
-            "foreground": "#D8DEE9",
-            "green": "#A3BE8C",
-            "name": "nord",
-            "purple": "#B48EAD",
-            "red": "#BF616A",
-            "selectionBackground": "#ECEFF4",
-            "white": "#E5E9F0",
-            "yellow": "#EBCB8B"
-        },
-        {
-            "background": "#300A24",
-            "black": "#171421",
-            "blue": "#0037DA",
-            "brightBlack": "#767676",
-            "brightBlue": "#08458F",
-            "brightCyan": "#2C9FB3",
-            "brightGreen": "#26A269",
-            "brightPurple": "#A347BA",
-            "brightRed": "#C01C28",
-            "brightWhite": "#F2F2F2",
-            "brightYellow": "#A2734C",
-            "cursorColor": "#FFFFFF",
-            "cyan": "#3A96DD",
-            "foreground": "#FFFFFF",
-            "green": "#26A269",
-            "name": "Ubuntu",
-            "purple": "#881798",
-            "red": "#C21A23",
-            "selectionBackground": "#FFFFFF",
-            "white": "#CCCCCC",
-            "yellow": "#A2734C"
         }
     ],
     "showTabsInTitlebar": true,
