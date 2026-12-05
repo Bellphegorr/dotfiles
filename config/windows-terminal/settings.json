@@ -17,6 +17,11 @@
     "copyOnSelect": false,
     "defaultProfile": "Ubuntu",
     "disableAnimations": false,
+    "disabledProfileSources":
+    [
+        "Microsoft.WSL",
+        "Windows.Terminal.Wsl"
+    ],
     "keybindings":
     [
         {
@@ -81,6 +86,15 @@
                 "icon": "C:\\Program Files\\Git\\mingw64\\share\\git\\git-for-windows.ico",
                 "name": "Git Bash",
                 "startingDirectory": "%USERPROFILE%"
+            },
+            {
+                "commandline": "%SystemRoot%\\System32\\wsl.exe -d Ubuntu --cd ~",
+                "guid": "{13b84294-28e6-4e75-a944-bc5ab9bb913f}",
+                "hidden": false,
+                "icon": "ms-appx:///ProfileIcons/{9acb9455-ca41-5af7-950f-6bca1bc9722f}.png",
+                "name": "Ubuntu",
+                "pathTranslationStyle": "wsl",
+                "suppressApplicationTitle": true
             }
         ]
     },
@@ -108,29 +122,6 @@
             "selectionBackground": "#333333",
             "white": "#BEBEBE",
             "yellow": "#B91C1C"
-        },
-        {
-            "background": "#2E3440",
-            "black": "#3B4252",
-            "blue": "#81A1C1",
-            "brightBlack": "#4C566A",
-            "brightBlue": "#81A1C1",
-            "brightCyan": "#8FBCBB",
-            "brightGreen": "#A3BE8C",
-            "brightPurple": "#B48EAD",
-            "brightRed": "#BF616A",
-            "brightWhite": "#ECEFF4",
-            "brightYellow": "#EBCB8B",
-            "cursorColor": "#ECEFF4",
-            "cyan": "#88C0D0",
-            "foreground": "#D8DEE9",
-            "green": "#A3BE8C",
-            "name": "nord",
-            "purple": "#B48EAD",
-            "red": "#BF616A",
-            "selectionBackground": "#ECEFF4",
-            "white": "#E5E9F0",
-            "yellow": "#EBCB8B"
         }
     ],
     "showTabsInTitlebar": true,
