@@ -331,7 +331,9 @@ if ($yamlPath) {
         @{ Name = 'watch_stylesheet: true'; Pattern = '(?m)^watch_stylesheet:\s*true\s*$' },
         @{ Name = 'bars section'; Pattern = '(?m)^bars:\s*$' },
         @{ Name = 'widgets section'; Pattern = '(?m)^widgets:\s*$' },
-        @{ Name = 'start_command uses %USERPROFILE%\start-komorebi.cmd'; Pattern = '(?m)^\s*start_command:.*%USERPROFILE%\\start-komorebi\.cmd' }
+        @{ Name = 'start_command uses %USERPROFILE%\start-komorebi.cmd'; Pattern = '(?m)^\s*start_command:.*%USERPROFILE%\\start-komorebi\.cmd' },
+        @{ Name = 'stop_command uses the installed komorebic path'; Pattern = '(?m)^\s*stop_command:\s*.*%ProgramFiles%\\komorebi\\bin\\komorebic\.exe.*stop --whkd' },
+        @{ Name = 'reload_command restarts through the static-config launcher'; Pattern = '(?m)^\s*reload_command:.*%USERPROFILE%\\start-komorebi\.cmd.*--restart' }
     )
     foreach ($check in $yamlChecks) {
         if ($yaml -match $check.Pattern) {
@@ -354,6 +356,11 @@ if ($yamlPath) {
         Fail 'YASB start_command still references the dotfiles path'
     } else {
         Pass 'YASB start_command is independent of the clone path'
+    }
+    if ($yaml -match '(?m)^\s*reload_command:.*reload-configuration') {
+        Fail 'YASB reload_command uses the legacy reload-configuration command'
+    } else {
+        Pass 'YASB reload_command does not use the legacy reload-configuration command'
     }
 }
 
@@ -387,6 +394,16 @@ if ($launcherPath) {
     } else {
         Pass 'start-komorebi.cmd is independent of the clone path'
     }
+    if ($launcher -match '(?m)^cd /d "%USERPROFILE%"') {
+        Pass 'start-komorebi.cmd uses a native Windows working directory'
+    } else {
+        Fail 'start-komorebi.cmd does not set a native Windows working directory'
+    }
+    if ($launcher -match '(?s)if /i "%~1"=="--restart".*?stop --whkd') {
+        Pass 'start-komorebi.cmd supports restarting Komorebi before loading static config'
+    } else {
+        Fail 'start-komorebi.cmd does not support restarting Komorebi before loading static config'
+    }
 }
 
 $autostartPath = $paths['config/komorebi/komorebi-autostart.cmd']
@@ -401,6 +418,11 @@ if ($autostartPath) {
         Fail 'komorebi-autostart.cmd still references dotfiles'
     } else {
         Pass 'komorebi-autostart.cmd is independent of the clone path'
+    }
+    if ($autostart -match '(?m)^cd /d "%USERPROFILE%"' -and $autostart -match 'start "" "%YASB%"') {
+        Pass 'komorebi-autostart.cmd launches YASB from the Windows profile after Komorebi'
+    } else {
+        Fail 'komorebi-autostart.cmd does not set a native working directory and start YASB'
     }
 }
 

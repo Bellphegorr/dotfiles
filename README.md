@@ -85,6 +85,14 @@ yasb
 No logon, o `install.ps1` instala
 `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\komorebi-autostart.cmd`,
 que chama `%USERPROFILE%\start-komorebi.cmd` e nao depende do caminho do clone.
+O launcher muda primeiro para `%USERPROFILE%`, inicia Komorebi com `whkd` e
+depois inicia o YASB, evitando que o YASB herde um diretorio UNC do WSL ou tente
+conectar antes do Komorebi. Desative o autostart proprio do YASB para evitar
+duas inicializacoes em paralelo:
+
+```powershell
+yasbc disable-autostart
+```
 
 Se a maquina ja tinha um `komorebi-autostart.cmd` manual apontando para
 `dotfiles\start-komorebi.cmd`, a primeira execucao com `-Force` substitui o
@@ -113,6 +121,23 @@ Get-Process komorebi, whkd, yasb
 
 - O YASB recarrega `config.yaml` e `styles.css` ao salvar. Se o `whkdrc` mudar,
   use `Alt+O` ou reinicie o whkd.
+- O YASB inicia pelo `komorebi-autostart.cmd`, depois do Komorebi; mantenha o
+  autostart proprio do YASB desativado (`yasbc disable-autostart`).
+- No menu do YASB, `Iniciar` usa `start-komorebi.cmd`, `Parar` encerra
+  Komorebi e `whkd`, e `Recarregar` reinicia o Komorebi para aplicar
+  `komorebi.json`.
+- `komorebic reload-configuration` recarrega apenas configuracoes legadas
+  `.ahk`/`.ps1`, nao o `komorebi.json`. Para a configuracao estatica, reinicie o
+  Komorebi. Se um estado antigo de workspaces continuar sendo restaurado, use
+  `--clean-state` uma vez; isso ignora a distribuicao salva e pode reorganizar as
+  janelas:
+
+  ```powershell
+  komorebic stop --whkd
+  komorebic start --config "$HOME\komorebi.json" --whkd --clean-state
+  ```
+
+  Nas proximas inicializacoes, use `start-komorebi.cmd` normalmente.
 - O `komorebi-bar` nao e usado e o `komorebi.bar.json` nao e sincronizado.
 - As conexoes WSL do Zed ficam sem projetos pessoais no repo; adicione os seus
   localmente.

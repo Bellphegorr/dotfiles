@@ -3,8 +3,8 @@ watch_config: true
 debug: false
 komorebi:
   start_command: 'cmd /c "%USERPROFILE%\start-komorebi.cmd"'
-  stop_command: "komorebic stop --whkd"
-  reload_command: "komorebic reload-configuration"
+  stop_command: '"%ProgramFiles%\komorebi\bin\komorebic.exe" stop --whkd'
+  reload_command: 'cmd /c ""%USERPROFILE%\start-komorebi.cmd" --restart"'
 
 bars:
   status-bar:
